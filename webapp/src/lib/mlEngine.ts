@@ -149,7 +149,7 @@ export async function getOnnxSession(onStatus?: (msg: string) => void): Promise<
     sessionPromise = (async () => {
       onStatus?.('Loading FP16-weight ONNX model (6.07 MB)...');
       // Use jsDelivr global edge CDN for onnxruntime-web WASM (avoids 14MB repo bloat, HTTP/3 fast load)
-      ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';
+      ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/';
       ort.env.wasm.numThreads = 1;
       ort.env.wasm.simd = true;
       const ood = await loadOodProfile();
