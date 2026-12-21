@@ -1,0 +1,99 @@
+{
+  "cv_scheme": "5-Fold StratifiedGroupKFold grouped by RescuerID (0 overlap verified)",
+  "n_rows": 14993,
+  "n_unique_rescuers": 5595,
+  "long_stay_prevalence": 0.2799,
+  "models": [
+    {
+      "model": "Empirical Prior Baseline",
+      "long_stay_auc": 0.4997,
+      "long_stay_logloss": 0.5929,
+      "long_stay_brier": 0.2016,
+      "long_stay_ece": 0.0,
+      "multiclass_logloss": 1.4654,
+      "qwk_opt_thresh": 0.0
+    },
+    {
+      "model": "Logistic Regression (Listing Features)",
+      "long_stay_auc": 0.7446,
+      "long_stay_logloss": 0.5163,
+      "long_stay_brier": 0.1708,
+      "long_stay_ece": 0.0135,
+      "multiclass_logloss": 1.3759,
+      "qwk_opt_thresh": 0.3701
+    },
+    {
+      "model": "LightGBM (Full Listing Features)",
+      "long_stay_auc": 0.7524,
+      "long_stay_logloss": 0.5082,
+      "long_stay_brier": 0.1676,
+      "long_stay_ece": 0.0121,
+      "multiclass_logloss": 1.3632,
+      "qwk_opt_thresh": 0.3844
+    },
+    {
+      "model": "CatBoost (Full Listing Features)",
+      "long_stay_auc": 0.7541,
+      "long_stay_logloss": 0.5075,
+      "long_stay_brier": 0.1676,
+      "long_stay_ece": 0.0108,
+      "multiclass_logloss": 1.355,
+      "qwk_opt_thresh": 0.3777
+    },
+    {
+      "model": "Ensemble (50% LGB + 50% CatBoost)",
+      "long_stay_auc": 0.7566,
+      "long_stay_logloss": 0.5057,
+      "long_stay_brier": 0.1667,
+      "long_stay_ece": 0.013,
+      "multiclass_logloss": 1.354,
+      "qwk_opt_thresh": 0.3869
+    },
+    {
+      "model": "Browser Tiny-Tree JS (<120KB, 18 features)",
+      "long_stay_auc": 0.735,
+      "long_stay_logloss": 0.5226,
+      "long_stay_brier": 0.1735,
+      "long_stay_ece": 0.021
+    }
+  ],
+  "browser_tiny_model_kb": 33.11,
+  "browser_js_max_abs_diff": 1.7458406510573177e-05,
+  "photo_observational_table": [
+    {
+      "photo_bucket": "0 photos",
+      "count": 341,
+      "actual_long_stay_rate": 0.6246,
+      "pred_long_stay_mean": 0.559,
+      "exp_days_mean": 76.1
+    },
+    {
+      "photo_bucket": "1 photo",
+      "count": 3075,
+      "actual_long_stay_rate": 0.3285,
+      "pred_long_stay_mean": 0.3314,
+      "exp_days_mean": 56.5
+    },
+    {
+      "photo_bucket": "2-3 photos",
+      "count": 5029,
+      "actual_long_stay_rate": 0.2929,
+      "pred_long_stay_mean": 0.2953,
+      "exp_days_mean": 53.4
+    },
+    {
+      "photo_bucket": "4-6 photos",
+      "count": 4649,
+      "actual_long_stay_rate": 0.2517,
+      "pred_long_stay_mean": 0.2552,
+      "exp_days_mean": 50.3
+    },
+    {
+      "photo_bucket": "7+ photos",
+      "count": 1899,
+      "actual_long_stay_rate": 0.1743,
+      "pred_long_stay_mean": 0.1908,
+      "exp_days_mean": 48.2
+    }
+  ]
+}

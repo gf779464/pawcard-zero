@@ -1,0 +1,11 @@
+.venv/
+data/
+webapp/node_modules/
+webapp/dist/
+__pycache__/
+*.pyc
+.DS_Store
+artifacts/*.pt
+artifacts/*.npz
+artifacts/*_fp32.onnx
+artifacts/*_int8.onnx

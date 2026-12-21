@@ -1,0 +1,16 @@
+{
+  "n_real_pet_photos": 250,
+  "n_attack_uploads": 250,
+  "cos_sim_threshold": 0.2413,
+  "precision": 0.9843,
+  "recall_attack_interception": 1.0,
+  "f1": 0.9921,
+  "false_rejection_rate_pct": 1.6,
+  "interception_by_attack_pct": {
+    "blank_or_solid": 100.0,
+    "random_noise": 100.0,
+    "text_banner_spam": 100.0,
+    "severe_blur_or_blackout": 100.0,
+    "near_duplicate_farm": 100.0
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "cv_scheme": "5-Fold StratifiedKFold (10 quantile bins on Pawpularity)",
+  "n_images": 9912,
+  "tabular_only_baselines": [
+    {
+      "model": "Constant Mean Baseline",
+      "rmse": 20.5912,
+      "spearman_rho": -0.0016
+    },
+    {
+      "model": "Ridge Regression (12 Binary Flags Only)",
+      "rmse": 20.5929,
+      "spearman_rho": 0.0184
+    },
+    {
+      "model": "LightGBM (12 Binary Flags Only)",
+      "rmse": 20.5822,
+      "spearman_rho": 0.0386
+    }
+  ],
+  "vision_models": [
+    {
+      "backbone": "mobilenetv3_small_100",
+      "folds_run": 5,
+      "fold_rmses": [
+        18.8578,
+        19.3822,
+        19.0666,
+        19.1731,
+        18.9951
+      ],
+      "oof_rmse": 19.0958,
+      "oof_spearman_rho": 0.3292,
+      "mean_flag_auc": 0.8421,
+      "flag_aucs": {
+        "Subject Focus": 0.7916,
+        "Eyes": 0.8026,
+        "Face": 0.8404,
+        "Near": 0.9265,
+        "Action": 0.5679,
+        "Accessory": 0.7508,
+        "Group": 0.8643,
+        "Collage": 0.9644,
+        "Human": 0.9441,
+        "Occlusion": 0.9413,
+        "Info": 0.9273,
+        "Blur": 0.7841
+      },
+      "train_seconds": 232.3,
+      "onnx_benchmark": {
+        "fp32": {
+          "path": "pawcard_mnv3_small_fp32.onnx",
+          "size_mb": 4.0,
+          "val300_rmse": 19.3873,
+          "pt_max_abs_diff": 0.0001,
+          "pt_mean_abs_diff": 0.0,
+          "cpu_1thread_ms": 5.08
+        },
+        "int8": {
+          "path": "pawcard_mnv3_small_int8.onnx",
+          "size_mb": 1.17,
+          "val300_rmse": 22.6111,
+          "pt_max_abs_diff": 25.6867,
+          "pt_mean_abs_diff": 9.7948,
+          "cpu_1thread_ms": 6.17
+        },
+        "fp16w": {
+          "path": "pawcard_mnv3_small_fp16w.onnx",
+          "size_mb": 2.02,
+          "val300_rmse": 19.3847,
+          "pt_max_abs_diff": 0.3275,
+          "pt_mean_abs_diff": 0.0436,
+          "cpu_1thread_ms": 4.89
+        }
+      }
+    },
+    {
+      "backbone": "mobilenetv3_large_100",
+      "folds_run": 5,
+      "fold_rmses": [
+        18.172,
+        19.0189,
+        18.7461,
+        18.6677,
+        18.6753
+      ],
+      "oof_rmse": 18.658,
+      "oof_spearman_rho": 0.3635,
+      "mean_flag_auc": 0.8462,
+      "flag_aucs": {
+        "Subject Focus": 0.7961,
+        "Eyes": 0.834,
+        "Face": 0.8682,
+        "Near": 0.9153,
+        "Action": 0.5863,
+        "Accessory": 0.7584,
+        "Group": 0.846,
+        "Collage": 0.9328,
+        "Human": 0.9576,
+        "Occlusion": 0.9477,
+        "Info": 0.9453,
+        "Blur": 0.7672
+      },
+      "train_seconds": 386.0,
+      "onnx_benchmark": {
+        "fp32": {
+          "path": "pawcard_mnv3_large_fp32.onnx",
+          "size_mb": 12.08,
+          "val300_rmse": 18.321,
+          "pt_max_abs_diff": 0.0,
+          "pt_mean_abs_diff": 0.0,
+          "cpu_1thread_ms": 11.36
+        },
+        "int8": {
+          "path": "pawcard_mnv3_large_int8.onnx",
+          "size_mb": 3.24,
+          "val300_rmse": 18.7892,
+          "pt_max_abs_diff": 22.8217,
+          "pt_mean_abs_diff": 4.6816,
+          "cpu_1thread_ms": 13.24
+        },
+        "fp16w": {
+          "path": "pawcard_mnv3_large_fp16w.onnx",
+          "size_mb": 6.07,
+          "val300_rmse": 18.3192,
+          "pt_max_abs_diff": 0.1802,
+          "pt_mean_abs_diff": 0.0175,
+          "cpu_1thread_ms": 11.23
+        }
+      }
+    }
+  ],
+  "selected_browser_model": "mnv3_large_fp16w",
+  "ood_gate_summary": {
+    "primary_backbone": "mobilenetv3_large_100",
+    "primary_onnx_int8": "pawcard_mnv3_large_int8.onnx",
+    "embedding_dim": 64,
+    "val_pet_cos_sim_p01": 0.2413,
+    "val_pet_cos_sim_p05": 0.3247,
+    "val_pet_cos_sim_median": 0.5822
+  },
+  "quantization_finding": "Dynamic INT8 degraded MobileNetV3 depthwise-separable convolutions (Small RMSE +3.22, Large RMSE +0.47). FP16-weight storage with FP32 runtime accumulation cuts download size by 50% (12.08 MB -> ~6.0 MB) with <0.01 numerical drift."
+}

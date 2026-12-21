@@ -1,0 +1,40 @@
+{
+  "currency_fx_myr_per_usd": 4.4,
+  "premium_pack_price_usd": 2.5,
+  "premium_pack_price_myr": 11,
+  "scenarios": [
+    {
+      "mau": 1000,
+      "pawcard_hosting_usd": 0.0,
+      "pawcard_inference_usd": 0.0,
+      "cloud_gpu_vlm_cost_usd": 69.0,
+      "gross_raised_1pct_usd": 25.0,
+      "gross_raised_3pct_usd": 75.0,
+      "gross_raised_5pct_usd": 125.0,
+      "net_to_shelters_3pct_usd": 72.0,
+      "net_to_shelters_3pct_myr": 317.0
+    },
+    {
+      "mau": 10000,
+      "pawcard_hosting_usd": 0.0,
+      "pawcard_inference_usd": 0.0,
+      "cloud_gpu_vlm_cost_usd": 285.0,
+      "gross_raised_1pct_usd": 250.0,
+      "gross_raised_3pct_usd": 750.0,
+      "gross_raised_5pct_usd": 1250.0,
+      "net_to_shelters_3pct_usd": 720.0,
+      "net_to_shelters_3pct_myr": 3168.0
+    },
+    {
+      "mau": 100000,
+      "pawcard_hosting_usd": 0.0,
+      "pawcard_inference_usd": 0.0,
+      "cloud_gpu_vlm_cost_usd": 2445.0,
+      "gross_raised_1pct_usd": 2500.0,
+      "gross_raised_3pct_usd": 7500.0,
+      "gross_raised_5pct_usd": 12500.0,
+      "net_to_shelters_3pct_usd": 7200.0,
+      "net_to_shelters_3pct_myr": 31680.0
+    }
+  ]
+}

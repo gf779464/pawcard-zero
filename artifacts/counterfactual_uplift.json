@@ -1,0 +1,14 @@
+{
+  "n_val_images": 400,
+  "mean_orig_score": 35.84,
+  "smart_crop_mean_delta": 0.45,
+  "auto_exposure_mean_delta": -0.0,
+  "unsharp_deblur_mean_delta": -0.94,
+  "guarded_pawcard_mean_uplift": 1.55,
+  "guarded_pawcard_median_uplift": 0.97,
+  "guarded_pawcard_p90_uplift": 3.83,
+  "pct_images_improved_by_at_least_1pt": 48.5,
+  "low_score_lt32_mean_uplift": 1.3,
+  "blur_flagged_mean_uplift": 1.45,
+  "scientific_caveat": "Uplift measures predicted engagement score shift through the quantized ONNX vision backbone under deterministic browser-side pixel transforms; causal adoption impact requires a live randomized A/B test."
+}
